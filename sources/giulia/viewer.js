@@ -1,3 +1,4 @@
+import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import * as T from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
@@ -8,13 +9,13 @@ const active=()=>Math.max(0,versions.indexOf(location.hash.slice(1)));
 $('back').href='../#'+versions[active()];
 if(matchMedia('(pointer:coarse)').matches)document.querySelector('footer p').textContent='单指旋转　·　双指缩放或平移　·　双击复位';
 async function readModel(){
- const resp=await fetch('./giulia.bin');
+ const resp=await fetch('./tour.bin');
  if(!resp.ok)throw Error('Model response '+resp.status);
- const total=Number(resp.headers.get('Content-Length'))||33144355;
+ const total=Number(resp.headers.get('Content-Length'))||4840887;
  let n=0;
  const progress=new TransformStream({transform(chunk,stream){
   n+=chunk.byteLength;
-  $('feedback').textContent=n>=total?'正在布置车灯与涂装…':'正在加载 Giulia　'+Math.floor(100*n/total)+'%';
+  $('feedback').textContent=n>=total?'正在加载涂装…':'正在加载 Giulia　'+Math.floor(100*n/total)+'%';
   stream.enqueue(chunk);
  }});
  return new Response(resp.body.pipeThrough(progress).pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -56,8 +57,17 @@ async function start(){
  window.addEventListener('resize',layout);layout();
  buttons.forEach((btn,i)=>btn.addEventListener('click',()=>setPose(i)));canvas.ondblclick=()=>setPose(0);
  window.addEventListener('keydown',ev=>{if(ev.key==='Home'||ev.key==='0')setPose(0);if(/^[1-9]$/.test(ev.key))setPose(Number(ev.key)-1)});
- const buf=await readModel();
- const gltf=await new GLTFLoader().parseAsync(buf,'');
+ const draco=new DRACOLoader().setDecoderPath('./draco/').setWorkerLimit(3);
+ draco.preload();
+ const vehicle=readModel().then(buf=>new GLTFLoader().setDRACOLoader(draco).parseAsync(buf,''));
+ const configs=JSON.parse($('kimi-config').textContent);
+ const loader=new T.TextureLoader();
+ const textures=Promise.all(configs.layers.map(async (q,i)=>{
+  const t=await loader.loadAsync('./ink'+i+'.webp');
+  t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t
+ }));
+ const [gltf,layers]=await Promise.all([vehicle,textures]);
+ draco.dispose();
  const root=gltf.scene;root.position.x=.1165;scene.add(root);
  root.traverse(m=>{
   if(!m.isMesh)return;
@@ -65,12 +75,6 @@ async function start(){
   if(mat.name.startsWith('01')){mat.roughness=.27;mat.metalness=.57;mat.color.setRGB(.008,.056,.207)}
   if(mat.name.startsWith('09')||mat.name.startsWith('10')){mat.transparent=true;mat.depthWrite=false;mat.side=T.DoubleSide;mat.forceSinglePass=true;m.renderOrder=2}
  });
- const configs=JSON.parse($('kimi-config').textContent);
- const loader=new T.TextureLoader();
- const layers=await Promise.all(configs.layers.map(async (q,i)=>{
-  const t=await loader.loadAsync('./ink'+i+'.webp');
-  t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t
- }));
  const bars=[...document.querySelectorAll('nav button')];
  const uniforms={kimiMap:{value:layers[2]},eclipseMap:{value:layers[3]},staffMap:{value:layers[0]},nameMap:{value:layers[1]},
  rectName:{value:new T.Vector4(...configs.layers[1].rect)},rectFront:{value:new T.Vector4()},res:{value:new T.Vector2()},tagA:{value:new T.Vector4()},tagB:{value:new T.Vector4()},angles:{value:new T.Vector2()}};

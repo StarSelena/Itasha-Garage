@@ -5,3 +5,5 @@
 *.jpg binary
 *.pdf binary
 
+*.wasm binary
+docs/giulia/draco/*.js binary

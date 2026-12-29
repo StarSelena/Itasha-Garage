@@ -64,4 +64,4 @@ Kimi 捏着一枚三棱镜。沿着她指尖的光往前看，细虹越过车门
 
 这是个人非官方同人设计。角色立绘和富士山场景使用了 AI 辅助创作。车侧和棚拍效果由 Blender 渲染，网页预览为压缩副本。角色、品牌和标识归各自权利人所有。
 
-千问图标和字标来自 [Lobe Icons](https://lobehub.com/icons/qwen)，[许可说明](notices/Lobe-Icons.txt)。三维预览使用 [Three.js](https://threejs.org/)，[许可说明](notices/Three.txt)。
+千问图标和字标来自 [Lobe Icons](https://lobehub.com/icons/qwen)，[许可说明](notices/Lobe-Icons.txt)。三维预览使用 [Three.js](https://threejs.org/)，[许可说明](notices/Three.txt)。网页车模使用 [Google Draco](https://github.com/google/draco) 压缩，[许可说明](notices/Draco-Apache-2.0.txt)。
