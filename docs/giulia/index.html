@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="../moon.svg"><title>Giulia × Kimi  ·  双月</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(168deg,#fcfdff 0%,#dce4ed 54%,#c6d1de 77%,#eaf0f6);color:#132b48;font:14px system-ui,"Microsoft YaHei",sans-serif;overflow:hidden}#studio{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}#studio:active{cursor:grabbing}header{position:absolute;inset:5.5vh 5.1vw auto;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none}small{display:block;font-size:11px;font-weight:650;letter-spacing:.32em}h1{margin:.07em 0 .05em;font:italic 60px/1 Georgia,serif;letter-spacing:-.05em;font-weight:400}header .info{text-align:right;color:#31455d;font-size:14px;line-height:1.85;letter-spacing:.025em}b{font-size:17px;font-weight:600}i{display:inline-block;width:.75em;height:.75em;background:linear-gradient(150deg,#627fa3,#152e52,#031b39);border-radius:50%;margin-right:.56em}#feedback{position:absolute;inset:47% 0 auto;text-align:center}footer{position:absolute;bottom:4.6vh;width:100%;text-align:center;pointer-events:none}section{border-radius:35px;display:inline-flex;padding:5px;background:#ffffffc9;box-shadow:0 8px 32px #21395a18;pointer-events:auto}button{font:inherit;font-size:13px;letter-spacing:.04em;color:#1c3653;border:0;background:transparent;padding:10px 20px;cursor:pointer;border-radius:36px}button:hover{background:#cbd9ea}button[aria-pressed=true]{background:#153456;color:white}footer p{font-size:12px;letter-spacing:.04em;color:#475d73;margin:1em auto 0}@media(max-height:610px),(max-width:660px){header{top:4vh}h1{font-size:42px}small{font-size:9px}header .info,b{font-size:12px}button{padding:9px 10px;font-size:12px}footer p{font-size:11px}footer{bottom:3.5vh}}
+
+nav{display:flex;position:absolute;left:50%;top:6vh;transform:translateX(-50%);white-space:nowrap;border-radius:35px;padding:5px;background:#fffffff2;box-shadow:0 8px 30px #1938601c}nav button[aria-pressed=true]{background:#1b2d51}body.detail header{display:none}body.detail footer p{color:#122c47;background:#eff6fbe0;text-shadow:none;width:fit-content;padding:3px 12px;border-radius:13px}
+@media(max-width:910px){header{inset:5vh 3vw auto}small{font-size:9px;letter-spacing:.19em}header .info b{font-size:14px}header .info{font-size:12px}button{padding:10px 12px}}
+@media(max-width:747px){header{display:none}nav{top:4vh}}
+@media(max-width:490px){button{font-size:12px;padding:9px 7px}nav button{padding:10px 12px}footer p{font-size:10px;letter-spacing:0}section{padding:3px}}
+@media(max-width:362px){button{font-size:11px;padding:9px 6px}}
+@media(max-height:475px){header{display:none}nav{top:2vh}footer{bottom:2.7vh}footer p{display:none}button{padding:6px 10px}}
+.back{position:absolute;top:4.7vh;left:4vw;color:#1c3653;background:#ffffffd9;padding:9px 16px;border-radius:40px;text-decoration:none;box-shadow:0 6px 18px #1834500b;font-size:13px}.back:hover{background:white}
+header{inset:13vh 4vw auto}#feedback{pointer-events:none;padding:0 18px}body:not([data-loaded]) :is(section,nav){opacity:.55;pointer-events:none}
+body.detail .back{background:#fffffff0}section{max-width:calc(100vw - 18px);flex-wrap:wrap;justify-content:center;border-radius:21px}button{white-space:nowrap}footer{bottom:max(3.5vh,env(safe-area-inset-bottom))}
+@media(max-width:670px){.back{top:3vh;left:4vw}nav{top:11vh}section button{padding:10px 12px}section{max-width:min(340px,94vw)}footer p{line-height:1.6;font-size:11px}}
+@media(max-height:475px){.back{top:2vh;font-size:11px;padding:6px 10px}nav{top:2vh}footer{bottom:2.5vh}section{max-width:98vw}section button{padding:6px 8px}}
+</style></head><body>
+<a href="../" id="back" class="back">← 回到车库</a>
+<canvas id="studio" aria-label="三维汽车模型"></canvas>
+<header><div><small>ALFA ROMEO　/　GIULIA</small><h1>Kimi</h1></div><div class="info"><b>月之暗面　/　2017 Giulia</b><br><i></i>蒙特卡洛蓝 &nbsp;·&nbsp; 280HP 豪华版</div></header>
+<div role="status" id="feedback">正在加载 Giulia 3D 模型…</div>
+<nav aria-label="涂装版本"><button aria-pressed="true">01　折光</button><button aria-pressed="false">02　月白</button><button aria-pressed="false">03　星芒</button></nav><footer><section aria-label="视角"><button>左前</button><button>左侧</button><button>右后</button><button>右侧</button><button>车头</button><button>俯视</button><button>银带</button><button>月蚀</button><button>人物</button></section>
+<p>拖动旋转　·　滚轮缩放　·　右键平移　·　双击复位</p></footer>
+<!-- The MIT License
+
+Copyright © 2010-2025 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+ -->
+<script id="kimi-config" type="application/json">{"panels":["Door_FL","Door_RL","Fender_FL","QuarterPanel_RL","SideSkirt_L","Door_FR","Door_RR","Fender_FR","QuarterPanel_RR","SideSkirt_R"],"views":[{"emblems":[[1067.8,723.6,-0.064,33.5,33.5,"disk"],[1212,227,-0.42,39,39.6,"rect"]],"size":[1672,941],"rect":[1799,65,1448.11902,815]},{"emblems":[[1157.6,646.9,-0.14,26.8,26.8,"disk"],[1242,178,-0.55,35.8,34.6,"rect"]],"size":[1672,941],"rect":[1812,72,1435.68119,808]},{"emblems":[[955,552.5,0,21.6,21.6,"disk"],[1168.2,200.1,-0.17,26.4,26.8,"rect"]],"size":[1672,941],"rect":[1808,64,1449.895855472901,816]}],"layers":[{"id":"Cantabile","file":"Moonlight.png","rect":[0,0,4096,1024]},{"id":"Signature","file":"Signature.png","rect":[1380,586,254,102.6092715231788]},{"id":"Kimi","file":"Kimi_Prisma.png","rect":[1799,65,1448.11902,815]},{"id":"Eclipse","file":"Light_Prisma.png","rect":[0,0,4096,1024]},{"id":"Kimi","file":"Kimi_Perla.png","rect":[1812,72,1435.68119,808]},{"id":"Eclipse","file":"Light_Perla.png","rect":[0,0,4096,1024]},{"file":"Kimi_Luna.png"},{"file":"Eclipse.png"}]}</script>
+<script src="viewer.min.js"></script>
+</body></html>
