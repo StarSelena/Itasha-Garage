@@ -4,6 +4,12 @@
 
 **[打开在线车库](https://starselena.github.io/Itasha-Garage/)**　·　[下载完整工程和高清图](https://github.com/StarSelena/Itasha-Garage/releases/tag/v1.0.0)
 
+## 特别致谢
+
+车库里 **Kimi、千问和大白龙（GPT）** 的形象，都参考了 B 站 UP 主 [ZipZipPipe（UID 4168597）](https://space.bilibili.com/4168597) 创作的「AI 娘」系列。
+
+Kimi 发间的月牙、千问手里的折扇、大白龙的银发和龙角，都是我们做涂装时舍不得丢掉的细节。谢谢你把她们画得这么生动，让人忍不住想带她们去兜风。
+
 ## Giulia × Kimi　月之暗面
 
 2017 款阿尔法·罗密欧 Giulia 2.0T 280HP 豪华版　·　蒙特卡洛蓝
