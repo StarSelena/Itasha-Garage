@@ -14,10 +14,14 @@ header{inset:13vh 4vw auto}#feedback{pointer-events:none;padding:0 18px}body:not
 body.detail .back{background:#fffffff0}section{max-width:calc(100vw - 18px);flex-wrap:wrap;justify-content:center;border-radius:21px}button{white-space:nowrap}footer{bottom:max(3.5vh,env(safe-area-inset-bottom))}
 @media(max-width:670px){.back{top:3vh;left:4vw}nav{top:11vh}section button{padding:10px 12px}section{max-width:min(340px,94vw)}footer p{line-height:1.6;font-size:11px}}
 @media(max-height:475px){.back{top:2vh;font-size:11px;padding:6px 10px}nav{top:2vh}footer{bottom:2.5vh}section{max-width:98vw}section button{padding:6px 8px}}
+#preview{position:absolute;width:min(85vw,80vh,860px);top:48%;left:50%;transform:translate(-50%,-50%);border-radius:12px;pointer-events:none;box-shadow:0 9px 28px #0b1c3322}
+#preview:not([src]){display:none}#feedback{top:calc(48% + min(17vw,16vh,172px) + 12px);width:fit-content;margin:auto;padding:7px 13px;border-radius:24px;font-size:13px;background:#fff9}
+body[data-loaded] #feedback{top:19%;background:#fffe} @media(max-height:440px){#feedback{font-size:11px;top:69%;padding:3px 10px}}
 </style></head><body>
 <a href="../" id="back" class="back">← 回到车库</a>
 <canvas id="studio" aria-label="三维汽车模型"></canvas>
 <header><div><small>ALFA ROMEO　/　GIULIA</small><h1>Kimi</h1></div><div class="info"><b>月之暗面　/　2017 Giulia</b><br><i></i>蒙特卡洛蓝 &nbsp;·&nbsp; 280HP 豪华版</div></header>
+<img id="preview" alt="Giulia 车侧预览">
 <div role="status" id="feedback">正在加载 Giulia 3D 模型…</div>
 <nav aria-label="涂装版本"><button aria-pressed="true">01　折光</button><button aria-pressed="false">02　月白</button><button aria-pressed="false">03　星芒</button></nav><footer><section aria-label="视角"><button>左前</button><button>左侧</button><button>右后</button><button>右侧</button><button>车头</button><button>俯视</button><button>银带</button><button>月蚀</button><button>人物</button></section>
 <p>拖动旋转　·　滚轮缩放　·　右键平移　·　双击复位</p></footer>
@@ -44,5 +48,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
  -->
 <script id="kimi-config" type="application/json">{"panels":["Door_FL","Door_RL","Fender_FL","QuarterPanel_RL","SideSkirt_L","Door_FR","Door_RR","Fender_FR","QuarterPanel_RR","SideSkirt_R"],"views":[{"emblems":[[1067.8,723.6,-0.064,33.5,33.5,"disk"],[1212,227,-0.42,39,39.6,"rect"]],"size":[1672,941],"rect":[1799,65,1448.11902,815]},{"emblems":[[1157.6,646.9,-0.14,26.8,26.8,"disk"],[1242,178,-0.55,35.8,34.6,"rect"]],"size":[1672,941],"rect":[1812,72,1435.68119,808]},{"emblems":[[955,552.5,0,21.6,21.6,"disk"],[1168.2,200.1,-0.17,26.4,26.8,"rect"]],"size":[1672,941],"rect":[1808,64,1449.895855472901,816]}],"layers":[{"id":"Cantabile","file":"Moonlight.png","rect":[0,0,4096,1024]},{"id":"Signature","file":"Signature.png","rect":[1380,586,254,102.6092715231788]},{"id":"Kimi","file":"Kimi_Prisma.png","rect":[1799,65,1448.11902,815]},{"id":"Eclipse","file":"Light_Prisma.png","rect":[0,0,4096,1024]},{"id":"Kimi","file":"Kimi_Perla.png","rect":[1812,72,1435.68119,808]},{"id":"Eclipse","file":"Light_Perla.png","rect":[0,0,4096,1024]},{"file":"Kimi_Luna.png"},{"file":"Eclipse.png"}]}</script>
-<script src="viewer.min.js?v=2"></script>
+<script src="viewer.min.js?v=3"></script>
 </body></html>

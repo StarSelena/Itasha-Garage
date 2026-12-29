@@ -8,17 +8,42 @@ const versions=['prisma','perla','stella'];
 const active=()=>Math.max(0,versions.indexOf(location.hash.slice(1)));
 $('back').href='../#'+versions[active()];
 if(matchMedia('(pointer:coarse)').matches)document.querySelector('footer p').textContent='单指旋转　·　双指缩放或平移　·　双击复位';
+const status=$('feedback');
+const startView=active();
+$('preview').src='../img/m/'+versions[startView]+'-side.webp';
+async function retry(action){
+ for(let i=0;i<3;i++){
+  try {return await action(i)} catch(error){
+   if(i===2)throw error;
+   await new Promise(ok=>setTimeout(ok,600*(i+1)));
+  }
+ }
+}
+// Short, resumable reads avoid starting a large model again after a network hiccup.
 async function readModel(){
- const resp=await fetch('./tour.bin');
- if(!resp.ok)throw Error('Model response '+resp.status);
- const total=Number(resp.headers.get('Content-Length'))||4840887;
- let n=0;
- const progress=new TransformStream({transform(chunk,stream){
-  n+=chunk.byteLength;
-  $('feedback').textContent=n>=total?'正在加载涂装…':'正在加载 Giulia　'+Math.floor(100*n/total)+'%';
-  stream.enqueue(chunk);
- }});
- return new Response(resp.body.pipeThrough(progress).pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ let total=4840887,offset=0;
+ const parts=[];
+ const progress=()=>{status.textContent='正在加载 Giulia　'+Math.floor(100*offset/total)+'%'};
+ while(offset<total){
+  const last=Math.min(total-1,offset+524287);
+  const part=await retry(async (attempt)=>{
+   const response=await fetch('./tour.bin'+(attempt?'?chunk='+offset+'&retry='+attempt:''),{
+    headers:{Range:'bytes='+offset+'-'+last},signal:AbortSignal.timeout?.(120000)
+   });
+   if(response.status===200){
+    const all=await response.arrayBuffer();
+    if(all.byteLength!==total)throw Error('Incomplete GLB response');
+    parts.length=0;offset=0;return all;
+   }
+   const range='bytes '+offset+'-'+last+'/'+total;
+   if(response.status!==206||response.headers.get('Content-Range')!==range)throw Error('Unexpected model range');
+   const bytes=await response.arrayBuffer();
+   if(bytes.byteLength!==last+1-offset)throw Error('Incomplete model range');
+   return bytes;
+  });
+  parts.push(part);offset+=part.byteLength;progress();
+ }
+ return new Response(new Blob(parts).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
 async function start(){
  const canvas=$('studio'),renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
@@ -62,12 +87,23 @@ async function start(){
  const vehicle=readModel().then(buf=>new GLTFLoader().setDRACOLoader(draco).parseAsync(buf,''));
  const configs=JSON.parse($('kimi-config').textContent);
  const loader=new T.TextureLoader();
- const textures=Promise.all(configs.layers.map(async (q,i)=>{
-  const t=await loader.loadAsync('./ink'+i+'.webp');
-  t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;return t
- }));
- const [gltf,layers]=await Promise.all([vehicle,textures]);
+ const layers=[],inflight=new Map();
+ function layer(i){
+  if(layers[i])return Promise.resolve(layers[i]);
+  if(!inflight.has(i)){
+   const task=retry(async attempt=>{
+    const t=await loader.loadAsync('./ink'+i+'.webp'+(attempt?'?retry='+attempt:''));
+    t.colorSpace=T.SRGBColorSpace;t.anisotropy=4;layers[i]=t;return t;
+   });
+   inflight.set(i,task.finally(()=>inflight.delete(i)));
+  }
+  return inflight.get(i);
+ }
+ const loadCut=n=>Promise.all([layer(2+n*2),layer(3+n*2)]);
+ const gltf=await vehicle;
  draco.dispose();
+ status.textContent='正在加载涂装…';
+ await Promise.all([layer(0),layer(1),loadCut(startView)]);
  const root=gltf.scene;root.position.x=.1165;scene.add(root);
  root.traverse(m=>{
   if(!m.isMesh)return;
@@ -85,13 +121,25 @@ async function start(){
    const set=(v,b)=>v.value.set(b[0],b[1],b[3],b[5]==='disk'?-b[4]:b[4]);
    set(uniforms.tagA,badges[0]);set(uniforms.tagB,badges[1]);uniforms.angles.value.set(badges[0][2],badges[1][2]);
  };
- useCut(0);
- function version(n){useCut(n);bars.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===n)));render()}
- bars.forEach((btn,i)=>btn.onclick=()=>{
-   history.replaceState(null,'','#'+versions[i]);
-   $('back').href='../#'+versions[i];version(i)
- });
- window.addEventListener('hashchange',()=>{version(active());$('back').href='../#'+versions[active()]});
+ function version(n){
+  useCut(n);bars.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===n)));
+  $('back').href='../#'+versions[n];
+  status.hidden=true;render();
+ }
+ let choice=0;
+ async function selectVersion(i){
+  const id=++choice;
+  status.textContent='正在加载涂装…';status.hidden=false;
+  try{
+   await loadCut(i);
+   if(id!==choice)return;
+   history.replaceState(null,'','#'+versions[i]);version(i);
+  }catch{
+   if(id===choice)status.textContent='这款涂装加载中断，请轻点款式重试。';
+  }
+ }
+ bars.forEach((btn,i)=>btn.onclick=()=>selectVersion(i));
+ window.addEventListener('hashchange',()=>selectVersion(active()));
  const formula=String.raw`
  uniform sampler2D eclipseMap;
 
@@ -165,8 +213,7 @@ async function start(){
  }
  shade(0,0,6.25,2.86,.44,-5);shade(0,0,5.36,2.28,.68,-4);
  for(let x of [-1.41,1.41])for(let z of [-.79,.79])shade(x+.1165,z,.77,.45,.8,-3);
- version(active());layout();$('feedback').hidden=true;document.body.dataset.loaded='yes';
+ version(startView);layout();$('preview').remove();document.body.dataset.loaded='yes';
+ if(active()!==startView)selectVersion(active());
 }
-start().catch(e=>{$('feedback').textContent='无法载入 3D 视图。请检查网络并使用支持 WebGL 2 的新版浏览器。';console.error(e?.stack||String(e))})
-
-
+start().catch(e=>{$('feedback').textContent='3D 加载中断，请刷新重试，或返回车库看高清图。';console.error(e?.stack||String(e))})
