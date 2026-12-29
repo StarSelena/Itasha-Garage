@@ -33,7 +33,39 @@ const captions = {
   'mazda6-silver':'眼睛、耳坠和星芒上的反光位置示意。实际亮度随材料和光线变化。',
   'mazda6-fuji':'AI 辅助创作的场景概念图。其余视角可以看 Blender 模型上的贴图细节。'
 };
-const file = (prefix,id) => 'img/'+prefix+'-'+id+'.webp';
+const dimensions={
+ "prisma-angle": [2160,1215],
+ "prisma-side": [2160,860],
+ "prisma-detail": [2160,1215],
+ "prisma-duet": [2560,933],
+ "prisma-other": [2160,710],
+ "perla-angle": [2160,1215],
+ "perla-side": [2160,860],
+ "perla-detail": [2160,1215],
+ "perla-duet": [2560,933],
+ "perla-other": [2160,710],
+ "stella-angle": [2160,1215],
+ "stella-side": [2160,860],
+ "stella-detail": [2160,1215],
+ "stella-duet": [2560,933],
+ "stella-other": [2160,710],
+ "qwen-angle": [2160,1202],
+ "qwen-rear": [2160,1214],
+ "qwen-detail": [2160,842],
+ "qwen-fuel": [1480,1094],
+ "qwen-passenger": [2160,842],
+ "qwen-side": [2160,868],
+ "qwen-other": [2160,868],
+ "qwen-mark": [1680,1074],
+ "draco-angle": [2160,981],
+ "draco-side": [2160,875],
+ "draco-other": [2160,875],
+ "draco-detail": [2160,1404],
+ "draco-silver": [2160,1090],
+ "draco-fuji": [1672,941]
+};
+const file = (prefix,id,folder='') => 'img/'+folder+prefix+'-'+id+'.webp';
+const mobile = matchMedia('(max-width: 800px)');
 const pad = n => String(n).padStart(2,'0');
 function current(el,on,value='true'){
   if(on) el.setAttribute('aria-current',value);
@@ -75,10 +107,12 @@ function refresh(){
     current(el,next===el.dataset.ver);
     el.href='#'+el.dataset.ver+(isKimi&&view?'/'+angle:'');
   });
-  const src=file(prefix,angle);
-  show($('main'),src,car.model+' · '+(comparing?'折光':edition)+' · '+label);
-  if(comparing)show($('second'),file('perla',angle),'Giulia · 月白 · '+label);
-  $('large').href=src;
+  const folder = mobile.matches || navigator.connection?.saveData ? 'm/' : '';
+  const [w,h]=dimensions[prefix+'-'+angle];
+  $('main').style.aspectRatio=w+'/'+h;
+  show($('main'),file(prefix,angle,folder),car.model+' · '+(comparing?'折光':edition)+' · '+label);
+  if(comparing)show($('second'),file('perla',angle,folder),'Giulia · 月白 · '+label);
+  $('large').href=file(prefix,angle);
   $('caption').textContent=edition+'　/　'+label;
   $('story').textContent=captions[next+'-'+angle]||note;
   $('count').textContent=pad(view+1)+' / '+pad(car.views.length);
@@ -89,7 +123,7 @@ function refresh(){
     rail.replaceChildren(...car.views.map(([key,title],idx)=>{
       const button=document.createElement('button');
       const img=document.createElement('img');
-      img.src=file(prefix,key);
+      img.src=file(prefix,key,'s/');
       img.alt='';
       button.append(img,document.createTextNode(title));
       button.addEventListener('click',()=>go(idx));
@@ -134,5 +168,6 @@ $('share').onclick=async()=>{
     timer=setTimeout(()=>$('toast').textContent='',2400);
   }catch{window.prompt('复制当前视角的链接',location.href)}
 };
+mobile.addEventListener('change',refresh);
 window.addEventListener('hashchange',refresh);
 refresh();
