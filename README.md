@@ -8,6 +8,8 @@
 
 2017 款阿尔法·罗密欧 Giulia 2.0T 280HP 豪华版　·　蒙特卡洛蓝
 
+[滑动对比折光与月白](https://starselena.github.io/Itasha-Garage/#compare)　·　[转动 3D 车模](https://starselena.github.io/Itasha-Garage/giulia/)　·　[直接看月白](https://starselena.github.io/Itasha-Garage/#perla)
+
 ### 折光　Prisma
 
 Kimi 捏着一枚三棱镜。沿着她指尖的光往前看，细虹越过车门，在前轮拱上方融进了银白色的拉花。
@@ -28,6 +30,8 @@ Kimi 捏着一枚三棱镜。沿着她指尖的光往前看，细虹越过车门
 
 [![福克斯 · 后门的千问与珍珠白拉花](docs/img/qwen-side.webp)](docs/img/qwen-angle.webp)
 
+[在车库里看福克斯](https://starselena.github.io/Itasha-Garage/#focus)　·　[油箱盖特写](https://starselena.github.io/Itasha-Garage/#focus/fuel)
+
 人物靠近后轮，辫子、发梢和手里那把折扇都保留了。左后的[油箱盖](docs/img/qwen-fuel.webp)上还藏着一位小乘客。
 
 [看左前视角](docs/img/qwen-angle.webp)　·　[看右侧](docs/img/qwen-other.webp)　·　[下载 Focus × 千问](https://github.com/StarSelena/Itasha-Garage/releases/download/v1.0.0/Focus-Qwen.zip)
@@ -37,6 +41,8 @@ Kimi 捏着一枚三棱镜。沿着她指尖的光往前看，细虹越过车门
 2014 款一汽马自达 6 2.0L 自动经典型　·　经典红
 
 [![马自达 6 · 55 号赛车涂装、白龙和方格旗](docs/img/draco-side.webp)](docs/img/draco-angle.webp)
+
+[在车库里看马六](https://starselena.github.io/Itasha-Garage/#mazda6)　·　[白龙特写](https://starselena.github.io/Itasha-Garage/#mazda6/detail)
 
 前门放车号，后门留给回眸的白龙。眼睛、耳坠和星芒上各留了一点反光，点开[迎光模拟](docs/img/draco-silver.webp)看位置。
 
